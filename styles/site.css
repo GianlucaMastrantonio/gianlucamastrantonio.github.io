@@ -1,0 +1,136 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap");
+
+:root {
+  --bg: #1c1f23;
+  --text: #e4e4e4;
+  --muted: #9aa3ad;
+  --accent: #e0a458;
+  --rule: #2e3238;
+  --strong: #ffffff;
+}
+
+/* Light theme, chosen with the button in the sidebar */
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --text: #1a1a1a;
+  --muted: #6b6b6b;
+  --accent: #a8641a;
+  --rule: #e3e3e3;
+  --strong: #000000;
+}
+
+html { font-size: 17px; background: var(--bg); }
+
+body {
+  font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem 4rem 19.5rem;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 0.15em; }
+
+/* Sidebar: name, role, page links and contacts */
+.site-header { position: fixed; top: 4rem; width: 15rem; margin-left: -18rem; font-size: 0.92rem; }
+.site-name { display: block; font-size: 1.3rem; font-weight: 600; line-height: 1.25; color: var(--text); }
+.site-name:hover { text-decoration: none; }
+.site-role { color: var(--muted); margin-top: 0.6rem; line-height: 1.45; }
+.site-nav { margin-top: 2rem; }
+.site-nav a { display: block; color: var(--muted); padding: 0.1rem 0; }
+.site-nav a.current { color: var(--text); }
+.site-contacts { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.site-contacts a, .site-contacts span { display: table; margin-bottom: 0.2rem; }
+
+/* Narrow screens: sidebar goes back on top */
+@media (max-width: 52rem) {
+  body { padding: 2.5rem 1.5rem; }
+  .site-header { position: static; width: auto; margin: 0 0 2.5rem; }
+  .site-nav a { display: inline-block; margin-right: 1rem; }
+  .site-contacts a, .site-contacts span { display: inline-block; margin-right: 1rem; }
+}
+
+/* Page title and sections */
+h1, h2, h3 { font-weight: 600; line-height: 1.3; }
+h1.title { font-size: 1.35rem; margin: 0 0 1.5rem; line-height: 1.25; }
+h2 { font-size: 1.1rem; margin: 2.4rem 0 0.6rem; }
+h3 { font-size: 1rem; font-style: normal; font-weight: 500; color: var(--muted); margin: 1.4rem 0 0.4rem; }
+
+ul { padding-left: 1.2rem; }
+li { margin-bottom: 0.3rem; }
+
+/* Software entries */
+.sw { margin-bottom: 1.5rem; }
+.sw-name { font-weight: 600; }
+.sw-lang { color: var(--muted); margin-left: 0.4rem; font-size: 0.9rem; }
+.sw p { margin: 0.2rem 0; }
+
+/* Bibliography */
+#refs.hanging-indent { margin-left: 0; text-indent: 0; }
+#refs .csl-entry { margin: 0 0 0.9rem 0; padding-left: 1.5rem; text-indent: -1.5rem; }
+
+/* Hide Quarto elements that are not needed */
+.quarto-title-meta, #quarto-search, .quarto-secondary-nav { display: none; }
+
+/* Placeholder marker for content still to be written (remove before publishing) */
+.todo { background: rgba(220, 70, 70, 0.35); color: #ffffff; padding: 0 0.2rem; }
+.home #title-block-header { display: none; }
+
+/* Publication lists */
+.pub-list ul { padding-left: 0; list-style: none; }
+.pub-list li { margin-bottom: 0.9rem; padding-left: 1.5rem; text-indent: -1.5rem; }
+.pub-list li p { margin: 0; }
+strong { font-weight: 600; color: var(--strong); }
+
+/* Key papers under each research topic */
+.key-papers { color: var(--muted); font-size: 0.95rem; }
+.key-papers ul { margin-top: 0.3rem; }
+
+/* Paper pages */
+.paper-meta { color: var(--muted); margin-bottom: 1.5rem; }
+
+/* Summary button next to a paper */
+a.summary-btn { display: inline-block; margin-left: 0.4rem; padding: 0 0.5rem; font-size: 0.8rem; line-height: 1.5; text-indent: 0; border: 1px solid var(--accent); border-radius: 0.25rem; vertical-align: 0.1em; }
+a.summary-btn:hover { text-decoration: none; background: var(--accent); color: var(--bg); }
+.talk-where { color: var(--muted); }
+
+/* Audio plugins page */
+.plugin-note { border: 1px solid var(--rule); border-radius: 0.3rem; padding: 0.8rem 1rem; margin: 1.5rem 0; font-size: 0.95rem; }
+.plugin-note p { margin: 0; }
+.plugin { margin-bottom: 1.6rem; }
+.plugin p { margin: 0.25rem 0; }
+.plugin-name { font-weight: 600; color: var(--strong); }
+.plugin-kind { color: var(--muted); font-size: 0.85rem; margin-left: 0.4rem; }
+.plugin-btn { display: inline-block; margin: 0.3rem 0.4rem 0 0; padding: 0.05rem 0.6rem; font-size: 0.85rem; border: 1px solid var(--accent); border-radius: 0.25rem; color: var(--accent); }
+code { font-size: 0.9em; color: var(--text); }
+
+/* Sub-menu of Side projects, shown only inside that section */
+.sub-nav { display: none; margin: 0.1rem 0 0.2rem 0.9rem; font-size: 0.9rem; }
+.sub-nav.open { display: block; }
+
+/* Theme button */
+.theme-toggle { margin-top: 1.2rem; padding: 0.15rem 0.6rem; font: inherit; font-size: 0.85rem; color: var(--muted); background: none; border: 1px solid var(--rule); border-radius: 0.25rem; cursor: pointer; }
+.theme-toggle:hover { color: var(--text); border-color: var(--muted); }
+
+/* Long formulas scroll instead of overflowing the column */
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+
+/* Collaborators on the Group page */
+.collab-toggle { margin: 0.5rem 0 1rem; }
+.collab-toggle button { font: inherit; font-size: 0.9rem; padding: 0.15rem 0.7rem; margin-right: 0.4rem; color: var(--muted); background: none; border: 1px solid var(--rule); border-radius: 0.25rem; cursor: pointer; }
+.collab-toggle button.active { color: var(--text); border-color: var(--accent); }
+.collab-view h3 { font-style: normal; color: var(--text); margin-bottom: 0.1rem; }
+.collab-aff { color: var(--muted); font-size: 0.92rem; }
+.collab-view ul { margin-top: 0.4rem; }
+
+/* Separator before the proceedings on the Publications page */
+hr { border: none; border-top: 1px solid var(--rule); margin: 3rem 0 1rem; }
+
+/* YouTube videos on the Music page, 16:9 and as wide as the column */
+.video { position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 0.5rem 0 2rem; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 0.3rem; }
+.plugin-btn-off { opacity: 0.45; border-color: var(--muted); color: var(--muted); }
+.plugin-note pre { margin: 0.6rem 0 0; font-size: 0.8rem; overflow-x: auto; }
