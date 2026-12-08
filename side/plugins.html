@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Free VST3 and Audio Unit plugins by Gianluca Mastrantonio, mostly pattern-based effects and instruments for macOS.">
+<meta name="description" content="Free VST3 and Audio Unit plugins by Gianluca Mastrantonio, mostly pattern-based effects and instruments, for macOS, Windows and Linux.">
 
 <title>Audio plugins – Gianluca Mastrantonio</title>
 <style>
@@ -36,10 +36,10 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="../styles/site.css">
 <meta property="og:title" content="Audio plugins – Gianluca Mastrantonio">
-<meta property="og:description" content="Free VST3 and Audio Unit plugins by Gianluca Mastrantonio, mostly pattern-based effects and instruments for macOS.">
+<meta property="og:description" content="Free VST3 and Audio Unit plugins by Gianluca Mastrantonio, mostly pattern-based effects and instruments, for macOS, Windows and Linux.">
 <meta property="og:site_name" content="Gianluca Mastrantonio">
 <meta name="twitter:title" content="Audio plugins – Gianluca Mastrantonio">
-<meta name="twitter:description" content="Free VST3 and Audio Unit plugins by Gianluca Mastrantonio, mostly pattern-based effects and instruments for macOS.">
+<meta name="twitter:description" content="Free VST3 and Audio Unit plugins by Gianluca Mastrantonio, mostly pattern-based effects and instruments, for macOS, Windows and Linux.">
 <meta name="twitter:card" content="summary">
 </head>
 
@@ -152,108 +152,114 @@ ul.task-list li input[type="checkbox"] {
 <p>I write my own audio plugins, in C++ with JUCE. They are VST3 and Audio Unit plugins, so they work in any music software that supports these formats, not only in Ableton Live where I use them. Most of them are driven by patterns written as short text lines, in sixteenth notes and synchronised with the song, so that rhythm becomes a parameter of the effect. They are free to download.</p>
 <p>The plugins are at different stages. Some are finished, while others do not sound quite right yet and are still work in progress.</p>
 <div class="plugin-note">
-<p><strong>Format and installation.</strong> VST3 and Audio Unit for macOS on Apple Silicon. Unzip the file and copy <code>.vst3</code> to <code>~/Library/Audio/Plug-Ins/VST3</code> and <code>.component</code> to <code>~/Library/Audio/Plug-Ins/Components</code>. The plugins are not signed by Apple, so the first time macOS blocks them: open the Terminal and remove the quarantine flag from each file, for example</p>
+<p><strong>Format and installation.</strong> VST3 for macOS, Windows and Linux, and Audio Unit for macOS. Each download contains the plugin for all three systems, its manual and the installation instructions (<code>INSTALL.txt</code>).</p>
+<ul>
+<li><p><strong>macOS</strong> (11 or later, Apple Silicon and Intel): copy <code>.vst3</code> to <code>~/Library/Audio/Plug-Ins/VST3</code> and <code>.component</code> to <code>~/Library/Audio/Plug-Ins/Components</code>. The plugins are not signed by Apple, so the first time macOS blocks them: open the Terminal and remove the quarantine flag from each file, for example</p>
 <pre><code>xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Burst.vst3
-xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/Components/Burst.component</code></pre>
+xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/Components/Burst.component</code></pre></li>
+<li><p><strong>Windows</strong> (64 bit): unblock the zip before extracting it (right click, Properties, Unblock), then copy the <code>.vst3</code> folder to <code>C:\Program Files\Common Files\VST3</code>.</p></li>
+<li><p><strong>Linux</strong> (64 bit): copy the <code>.vst3</code> folder to <code>~/.vst3</code>.</p></li>
+</ul>
+<p>The source code is on <a href="https://github.com/GianlucaMastrantonio/vst-plugins">GitHub</a>.</p>
 </div>
 <h2 id="pattern-effects">Pattern effects</h2>
 <div class="plugin">
 <p><span class="plugin-name">Burst</span> <span class="plugin-kind">effect</span></p>
 <p>A repeat effect in the spirit of Ableton’s Beat Repeat, but deterministic, and with slices of different lengths decided by a written pattern or by a curve.</p>
-<p><span class="plugin-btn plugin-btn-off">Download soon</span> <a href="../materials/plugins/burst-manual.pdf" class="plugin-btn">Manual</a></p>
+<p><a href="https://github.com/GianlucaMastrantonio/vst-plugins/releases/latest/download/Burst.zip" class="plugin-btn">Download</a> <a href="../materials/plugins/burst-manual.pdf" class="plugin-btn">Manual</a></p>
 </div>
 <div class="plugin">
 <p><span class="plugin-name">Returns</span> <span class="plugin-kind">effect</span></p>
 <p>A pattern delay. The dry sound always passes untouched, and the echoes arrive at the times written in the pattern, also reversed or in triplets.</p>
-<p><span class="plugin-btn plugin-btn-off">Download soon</span> <a href="../materials/plugins/returns-manual.pdf" class="plugin-btn">Manual</a></p>
+<p><a href="https://github.com/GianlucaMastrantonio/vst-plugins/releases/latest/download/Returns.zip" class="plugin-btn">Download</a> <a href="../materials/plugins/returns-manual.pdf" class="plugin-btn">Manual</a></p>
 </div>
 <div class="plugin">
 <p><span class="plugin-name">Accents</span> <span class="plugin-kind">effect</span></p>
 <p>A pattern transient shaper. It detects every hit and gives it an accent taken from a pattern, with its own attack, tail and length.</p>
-<p><span class="plugin-btn plugin-btn-off">Download soon</span> <a href="../materials/plugins/accents-manual.pdf" class="plugin-btn">Manual</a></p>
+<p><a href="https://github.com/GianlucaMastrantonio/vst-plugins/releases/latest/download/Accents.zip" class="plugin-btn">Download</a> <a href="../materials/plugins/accents-manual.pdf" class="plugin-btn">Manual</a></p>
 </div>
 <div class="plugin">
 <p><span class="plugin-name">Tape</span> <span class="plugin-kind">effect</span></p>
 <p>A tape that changes speed at every step of a pattern, with the pitch following the speed as in a real tape recorder, including stops, restarts and reverse.</p>
-<p><span class="plugin-btn plugin-btn-off">Download soon</span> <a href="../materials/plugins/tape-manual.pdf" class="plugin-btn">Manual</a></p>
+<p><a href="https://github.com/GianlucaMastrantonio/vst-plugins/releases/latest/download/Tape.zip" class="plugin-btn">Download</a> <a href="../materials/plugins/tape-manual.pdf" class="plugin-btn">Manual</a></p>
 </div>
 <div class="plugin">
 <p><span class="plugin-name">Glitches</span> <span class="plugin-kind">effect</span></p>
 <p>Digital errors on a grid synchronised with the song: CD skips, tiny loops, holes and crumbling bits, chosen by a written sequence with an adjustable amount of randomness.</p>
-<p><span class="plugin-btn plugin-btn-off">Download soon</span> <a href="../materials/plugins/glitches-manual.pdf" class="plugin-btn">Manual</a></p>
+<p><a href="https://github.com/GianlucaMastrantonio/vst-plugins/releases/latest/download/Glitches.zip" class="plugin-btn">Download</a> <a href="../materials/plugins/glitches-manual.pdf" class="plugin-btn">Manual</a></p>
 </div>
 <h2 id="filters-and-resonators">Filters and resonators</h2>
 <div class="plugin">
 <p><span class="plugin-name">Wah</span> <span class="plugin-kind">effect</span></p>
 <p>A resonant band-pass filter like a wah pedal, moved by a pattern of positions or notes, with 303-style accents and glides.</p>
-<p><a href="../materials/plugins/wah-macos.zip" class="plugin-btn">Download</a> <a href="../materials/plugins/wah-manual.pdf" class="plugin-btn">Manual</a></p>
+<p><a href="https://github.com/GianlucaMastrantonio/vst-plugins/releases/latest/download/Wah.zip" class="plugin-btn">Download</a> <a href="../materials/plugins/wah-manual.pdf" class="plugin-btn">Manual</a></p>
 </div>
 <div class="plugin">
 <p><span class="plugin-name">Vowels</span> <span class="plugin-kind">effect</span></p>
 <p>A pattern formant filter. Five band-pass filters sit on the formants of a sung vowel, so the sound seems to say “a”, “o”, “i”.</p>
-<p><span class="plugin-btn plugin-btn-off">Download soon</span> <a href="../materials/plugins/vowels-manual.pdf" class="plugin-btn">Manual</a></p>
+<p><a href="https://github.com/GianlucaMastrantonio/vst-plugins/releases/latest/download/Vowels.zip" class="plugin-btn">Download</a> <a href="../materials/plugins/vowels-manual.pdf" class="plugin-btn">Manual</a></p>
 </div>
 <div class="plugin">
 <p><span class="plugin-name">Bands</span> <span class="plugin-kind">effect</span></p>
 <p>Splits the sound into 8 or 16 narrow bands and gives each band its own rhythm, so that the bands form a polyrhythm.</p>
-<p><span class="plugin-btn plugin-btn-off">Download soon</span> <a href="../materials/plugins/bands-manual.pdf" class="plugin-btn">Manual</a></p>
+<p><a href="https://github.com/GianlucaMastrantonio/vst-plugins/releases/latest/download/Bands.zip" class="plugin-btn">Download</a> <a href="../materials/plugins/bands-manual.pdf" class="plugin-btn">Manual</a></p>
 </div>
 <div class="plugin">
 <p><span class="plugin-name">Resonances</span> <span class="plugin-kind">effect</span></p>
 <p>A bank of finely tuned resonators that makes anything entering it (drums, noise, breath, guitar) sound on the written notes, as strings or as bells.</p>
-<p><span class="plugin-btn plugin-btn-off">Download soon</span> <a href="../materials/plugins/resonances-manual.pdf" class="plugin-btn">Manual</a></p>
+<p><a href="https://github.com/GianlucaMastrantonio/vst-plugins/releases/latest/download/Resonances.zip" class="plugin-btn">Download</a> <a href="../materials/plugins/resonances-manual.pdf" class="plugin-btn">Manual</a></p>
 </div>
 <h2 id="distortion-delay-and-texture">Distortion, delay and texture</h2>
 <div class="plugin">
 <p><span class="plugin-name">Distortions</span> <span class="plugin-kind">effect</span></p>
 <p>Four distortions chosen one at a time: exact harmonics with Chebyshev polynomials, crossover, wave folding and a phase effect driven by the sound itself, with an amount that can follow a pattern.</p>
-<p><span class="plugin-btn plugin-btn-off">Download soon</span> <a href="../materials/plugins/distortions-manual.pdf" class="plugin-btn">Manual</a></p>
+<p><a href="https://github.com/GianlucaMastrantonio/vst-plugins/releases/latest/download/Distortions.zip" class="plugin-btn">Download</a> <a href="../materials/plugins/distortions-manual.pdf" class="plugin-btn">Manual</a></p>
 </div>
 <div class="plugin">
 <p><span class="plugin-name">Terrain</span> <span class="plugin-kind">effect</span></p>
 <p>The sound walks on a mathematical surface. Quiet notes pass almost clean, while loud ones make the terrain bite, with six surfaces to choose from.</p>
-<p><span class="plugin-btn plugin-btn-off">Download soon</span> <a href="../materials/plugins/terrain-manual.pdf" class="plugin-btn">Manual</a></p>
+<p><a href="https://github.com/GianlucaMastrantonio/vst-plugins/releases/latest/download/Terrain.zip" class="plugin-btn">Download</a> <a href="../materials/plugins/terrain-manual.pdf" class="plugin-btn">Manual</a></p>
 </div>
 <div class="plugin">
 <p><span class="plugin-name">Echo</span> <span class="plugin-kind">effect</span></p>
 <p>A tape echo with three playback heads, wow and flutter, saturation and a feedback that can go beyond 100% without exploding.</p>
-<p><span class="plugin-btn plugin-btn-off">Download soon</span> <a href="../materials/plugins/echo-manual.pdf" class="plugin-btn">Manual</a></p>
+<p><a href="https://github.com/GianlucaMastrantonio/vst-plugins/releases/latest/download/Echo.zip" class="plugin-btn">Download</a> <a href="../materials/plugins/echo-manual.pdf" class="plugin-btn">Manual</a></p>
 </div>
 <div class="plugin">
 <p><span class="plugin-name">Grains</span> <span class="plugin-kind">effect</span></p>
 <p>A granular effect that keeps recording the last 8 seconds and plays short fragments over the original, as a cloud or following a pattern.</p>
-<p><span class="plugin-btn plugin-btn-off">Download soon</span> <a href="../materials/plugins/grains-manual.pdf" class="plugin-btn">Manual</a></p>
+<p><a href="https://github.com/GianlucaMastrantonio/vst-plugins/releases/latest/download/Grains.zip" class="plugin-btn">Download</a> <a href="../materials/plugins/grains-manual.pdf" class="plugin-btn">Manual</a></p>
 </div>
 <div class="plugin">
 <p><span class="plugin-name">Spectrum</span> <span class="plugin-kind">effect</span></p>
 <p>A spectral effect with four sections in a chain: pattern snapshots, stronger harmonics, spectral chord and stretching.</p>
-<p><span class="plugin-btn plugin-btn-off">Download soon</span> <a href="../materials/plugins/spectrum-manual.pdf" class="plugin-btn">Manual</a></p>
+<p><a href="https://github.com/GianlucaMastrantonio/vst-plugins/releases/latest/download/Spectrum.zip" class="plugin-btn">Download</a> <a href="../materials/plugins/spectrum-manual.pdf" class="plugin-btn">Manual</a></p>
 </div>
 <h2 id="instruments">Instruments</h2>
 <div class="plugin">
 <p><span class="plugin-name">Sines</span> <span class="plugin-kind">MIDI instrument</span></p>
 <p>An additive instrument where every note is a group of pure sine waves, written as harmonics or intervals, with stereo width and a pulse synchronised with the song.</p>
-<p><span class="plugin-btn plugin-btn-off">Download soon</span> <a href="../materials/plugins/sines-manual.pdf" class="plugin-btn">Manual</a></p>
+<p><a href="https://github.com/GianlucaMastrantonio/vst-plugins/releases/latest/download/Sines.zip" class="plugin-btn">Download</a> <a href="../materials/plugins/sines-manual.pdf" class="plugin-btn">Manual</a></p>
 </div>
 <div class="plugin">
 <p><span class="plugin-name">Impulses</span> <span class="plugin-kind">MIDI instrument</span></p>
 <p>A MIDI instrument inspired by the records of Alva Noto with Ryuichi Sakamoto. It shares its sound engine with Response.</p>
-<p><span class="plugin-btn plugin-btn-off">Download soon</span> <a href="../materials/plugins/impulses-manual.pdf" class="plugin-btn">Manual</a></p>
+<p><a href="https://github.com/GianlucaMastrantonio/vst-plugins/releases/latest/download/Impulses.zip" class="plugin-btn">Download</a> <a href="../materials/plugins/impulses-manual.pdf" class="plugin-btn">Manual</a></p>
 </div>
 <div class="plugin">
 <p><span class="plugin-name">Response</span> <span class="plugin-kind">effect</span></p>
 <p>The companion of Impulses: it listens to a piano or a guitar and answers its attacks with the same sounds as Impulses.</p>
-<p><span class="plugin-btn plugin-btn-off">Download soon</span> <a href="../materials/plugins/response-manual.pdf" class="plugin-btn">Manual</a></p>
+<p><a href="https://github.com/GianlucaMastrantonio/vst-plugins/releases/latest/download/Response.zip" class="plugin-btn">Download</a> <a href="../materials/plugins/response-manual.pdf" class="plugin-btn">Manual</a></p>
 </div>
 <div class="plugin">
 <p><span class="plugin-name">Fragments</span> <span class="plugin-kind">MIDI instrument</span></p>
 <p>Cuts a sound, especially a voice, into up to 64 slices played from the keyboard, forwards or backwards, transposed and with loops synchronised with the song.</p>
-<p><span class="plugin-btn plugin-btn-off">Download soon</span> <a href="../materials/plugins/fragments-manual.pdf" class="plugin-btn">Manual</a></p>
+<p><a href="https://github.com/GianlucaMastrantonio/vst-plugins/releases/latest/download/Fragments.zip" class="plugin-btn">Download</a> <a href="../materials/plugins/fragments-manual.pdf" class="plugin-btn">Manual</a></p>
 </div>
 <div class="plugin">
 <p><span class="plugin-name">Arpeggio</span> <span class="plugin-kind">MIDI instrument</span></p>
 <p>Receives notes and produces notes in time with the song, either giving each held note its own pattern of steps, pitches and accents, or playing the held notes in a written order.</p>
-<p><a href="../materials/plugins/arpeggio-macos.zip" class="plugin-btn">Download</a> <a href="../materials/plugins/arpeggio-manual.pdf" class="plugin-btn">Manual</a></p>
+<p><a href="https://github.com/GianlucaMastrantonio/vst-plugins/releases/latest/download/Arpeggio.zip" class="plugin-btn">Download</a> <a href="../materials/plugins/arpeggio-manual.pdf" class="plugin-btn">Manual</a></p>
 </div>
 
 
