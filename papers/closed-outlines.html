@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.40">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Summary of a preprint on Bayesian shape analysis of closed outlines, with a latent spline boundary and thin-plate spline warping of each contour.">
+
+<title>Bayesian shape analysis of closed outlines with a latent spline boundary and thin-plate spline warping – Gianluca Mastrantonio</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-html-5276476b5bdb9cfe1f92c505466e0bf3.min.css" rel="stylesheet" append-hash="true" data-mode="light">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-549806ee2085284f45b00abea8c6df48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles/site.css">
+<meta property="og:title" content="Bayesian shape analysis of closed outlines with a latent spline boundary and thin-plate spline warping – Gianluca Mastrantonio">
+<meta property="og:description" content="Summary of a preprint on Bayesian shape analysis of closed outlines, with a latent spline boundary and thin-plate spline warping of each contour.">
+<meta property="og:site_name" content="Gianluca Mastrantonio">
+<meta name="twitter:title" content="Bayesian shape analysis of closed outlines with a latent spline boundary and thin-plate spline warping – Gianluca Mastrantonio">
+<meta name="twitter:description" content="Summary of a preprint on Bayesian shape analysis of closed outlines, with a latent spline boundary and thin-plate spline warping of each contour.">
+<meta name="twitter:card" content="summary">
+</head>
+
+<body>
+
+<script>
+  // Theme: dark by default, light if the visitor chose it (remembered in localStorage)
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (t === "light") document.documentElement.setAttribute("data-theme", "light");
+  })();
+</script>
+<header class="site-header">
+  <a class="site-name" href="../index.html">Gianluca Mastrantonio</a>
+  <div class="site-role">Associate Professor of Statistics<br>Department of Mathematical Sciences<br>Politecnico di Torino</div>
+  <nav class="site-nav">
+    <a href="../index.html">Home</a>
+    <a href="../research.html">Research</a>
+    <a href="../publications.html">Publications</a>
+    <a href="../talks.html">Talks</a>
+    <a href="../software.html">Software</a>
+    <a href="../group.html">Group</a>
+    <a href="../teaching.html">Teaching</a>
+    <a href="../side/index.html">Side projects</a>
+    <div class="sub-nav">
+      <a href="../side/music.html">Music</a>
+      <a href="../side/plugins.html">Audio plugins</a>
+    </div>
+  </nav>
+  <div class="site-contacts">
+    <a class="email" data-user="gianluca.mastrantonio" data-domain="polito.it" href="#">email</a>
+    <a href="https://scholar.google.com/citations?user=wtsy_fQAAAAJ">Google Scholar</a>
+    <a href="https://orcid.org/0000-0002-2963-6729">ORCID</a>
+    <a href="https://github.com/GianlucaMastrantonio">GitHub</a>
+    <a href="https://arxiv.org/search/stat?searchtype=author&amp;query=Mastrantonio,+G">arXiv</a>
+    <a href="https://www.polito.it/personale?p=041089">Politecnico page</a>
+  </div>
+  <button class="theme-toggle" type="button"></button>
+</header>
+<script>
+  // Mark the link of the current page and show the sub-menu of Side projects
+  (function () {
+    var path = location.pathname;
+    if (path.endsWith("/")) path += "index.html";
+    if (path.indexOf("/papers/") >= 0) path = "/research.html";
+    var inSide = path.indexOf("/side/") >= 0;
+    // Quarto turns the links into relative ones, so compare the resolved paths
+    document.querySelectorAll(".site-nav a").forEach(function (a) {
+      var href = a.pathname;
+      if (href === path) a.classList.add("current");
+      if (inSide && href === "/side/index.html") a.classList.add("current");
+    });
+    if (inSide) document.querySelector(".sub-nav").classList.add("open");
+  })();
+
+  // Button that switches between the dark and the light theme
+  (function () {
+    var btn = document.querySelector(".theme-toggle");
+    function label() {
+      var light = document.documentElement.getAttribute("data-theme") === "light";
+      btn.textContent = light ? "Dark theme" : "Light theme";
+    }
+    btn.addEventListener("click", function () {
+      var light = document.documentElement.getAttribute("data-theme") === "light";
+      if (light) document.documentElement.removeAttribute("data-theme");
+      else document.documentElement.setAttribute("data-theme", "light");
+      try { localStorage.setItem("theme", light ? "dark" : "light"); } catch (e) {}
+      label();
+    });
+    label();
+  })();
+
+  // Collaborators on the Group page: switch between the view by person and by theme
+  document.addEventListener("DOMContentLoaded", function () {
+    var buttons = document.querySelectorAll(".collab-toggle button");
+    if (buttons.length === 0) return;
+    function show(view) {
+      document.getElementById("collab-person").style.display = view === "person" ? "" : "none";
+      document.getElementById("collab-theme").style.display = view === "theme" ? "" : "none";
+      buttons.forEach(function (b) { b.classList.toggle("active", b.dataset.view === view); });
+      try { localStorage.setItem("collabView", view); } catch (e) {}
+    }
+    buttons.forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.view); }); });
+    document.querySelectorAll("a.collab-link").forEach(function (a) {
+      a.addEventListener("click", function () { show("person"); });
+    });
+    var v = "person";
+    try { v = localStorage.getItem("collabView") || "person"; } catch (e) {}
+    show(v);
+  });
+
+  // Email address composed in the browser, so that it is not written in full in the HTML
+  (function () {
+    document.querySelectorAll("a.email").forEach(function (a) {
+      var addr = a.dataset.user + "@" + a.dataset.domain;
+      a.href = "mailto:" + addr;
+      a.textContent = addr;
+    });
+  })();
+</script>
+
+<header id="title-block-header">
+<h1 class="title">Bayesian shape analysis of closed outlines with a latent spline boundary and thin-plate spline warping</h1>
+
+</header>
+
+
+<div class="paper-meta">
+<p>Sangiovanni G.M., Pereira A., Brachem J., Mastrantonio G., Jona Lasinio G., Kneib T. (2026). Preprint, <a href="https://arxiv.org/abs/2612.14989">arXiv:2612.14989</a></p>
+</div>
+<h2 id="summary">Summary</h2>
+<p>In geometric morphometrics the outline of an object, such as a fish, a leaf or a fossil, is often recorded at a small number of corresponding points, while the object of interest is the whole boundary. Standard Bayesian models for landmarks describe how the points vary together, but they give neither a continuous common boundary nor an interpretable model of how each specimen departs from it. We propose a Bayesian hierarchical model in which each outline is a smooth random deformation of a common latent boundary, plus a residual variation at the landmarks.</p>
+<p>The common boundary is a star-shaped closed curve, described by its radius as a function of the angle. We model the log-radius with periodic cubic B-splines and priors that encourage smoothness and approximate symmetry, and we estimate the positions of the landmarks along the boundary together with it. Each specimen is obtained by a random deformation of the plane, a thin-plate spline with a bending-energy prior, so that the individual outlines need not be star-shaped. Integrating out the deformations gives a covariance with two parts with distinct meanings: the deformation makes close points move together, while the residual part is independent across points. Position, orientation and size of each outline are integrated out, so that the inference is invariant to them.</p>
+<h2 id="technical-description">Technical description</h2>
+<p>Let <span class="math inline">\(\mathbf{X}_i \in \mathbb{R}^{k\times 2}\)</span>, <span class="math inline">\(i=1,\dots,n\)</span>, be the configuration of the <span class="math inline">\(k\)</span> points recorded on the <span class="math inline">\(i\)</span>-th outline, ordered anticlockwise and corresponding across outlines. In a common reference frame, the configuration <span class="math inline">\(\mathbf{Y}_i\)</span> is <span class="math display">\[
+\mathbf{Y}_i \mid \boldsymbol{\mu}_i, \boldsymbol{\Sigma} \sim \mathcal{MN}_{k\times 2}(\boldsymbol{\mu}_i, \mathbf{I}_k, \boldsymbol{\Sigma}), \qquad \boldsymbol{\mu}_i = \boldsymbol{\eta} + \mathbf{w}_i,
+\]</span> where <span class="math inline">\(\boldsymbol{\eta}\)</span> is the latent boundary at the <span class="math inline">\(k\)</span> points, <span class="math inline">\(\mathbf{w}_i\)</span> is the displacement produced by the deformation and <span class="math inline">\(\boldsymbol{\Sigma}\)</span> is the <span class="math inline">\(2\times 2\)</span> covariance of the residual component. The observed configuration is a similarity transformation of it, <span class="math inline">\(\mathbf{X}_i = \alpha_i \mathbf{Y}_i \mathbf{R}(\lambda_i) + \mathbf{1}_k \mathbf{t}_i^\top\)</span>, and scale, rotation and translation are integrated out with respect to the right Haar measure <span class="math inline">\(d\nu(g_i) = \alpha_i^{-1}\,d\alpha_i\,\frac{d\lambda_i}{2\pi}\,d\mathbf{t}_i\)</span>, which makes the likelihood depend on <span class="math inline">\(\mathbf{X}_i\)</span> only through its shape.</p>
+<p>The latent boundary is star-shaped with respect to an interior point, so that its rows are <span class="math display">\[
+\boldsymbol{\eta}_h = \rho(\theta_h)\big(\cos(\theta_h), \sin(\theta_h)\big), \qquad \log(\rho(\theta)) = \mathbf{b}(\theta)^\top \boldsymbol{\beta},
+\]</span> where <span class="math inline">\(\mathbf{b}(\theta)\)</span> are periodic cubic B-splines and the angles <span class="math inline">\(0 \leq \theta_1 &lt; \dots &lt; \theta_k &lt; 2\pi\)</span> are parameters, with a logistic-normal prior on their normalized gaps. The prior on <span class="math inline">\(\boldsymbol{\beta}\)</span> is Gaussian with precision <span class="math display">\[
+\mathbf{P}(\tau^2_1, \tau^2_2) = \frac{1}{\tau^2_1}\mathbf{K}_1 + \frac{1}{\tau^2_2}\mathbf{K}_2,
+\]</span> where <span class="math inline">\(\mathbf{K}_1\)</span> penalizes the second-order differences of the coefficients, which gives smoothness, and <span class="math inline">\(\mathbf{K}_2\)</span> penalizes the differences between mirrored coefficients, which gives approximate symmetry. Periodicity and a sum-to-zero constraint are imposed as linear constraints on <span class="math inline">\(\boldsymbol{\beta}\)</span>.</p>
+<p>The deformation is a displacement field of the plane whose two components are intrinsic Gaussian random fields with density proportional to <span class="math inline">\(\exp\{-\mathcal{J}(\mathbf{d}_i)/(2\sigma^2)\}\)</span>, where <span class="math inline">\(\mathcal{J}\)</span> is the bending energy. Its affine part is excluded and it is represented as a thin-plate spline with kernel <span class="math inline">\(\kappa(\mathbf{h}) = \|\mathbf{h}\|^2\log\|\mathbf{h}\|\)</span>, so that at the points of the boundary <span class="math display">\[
+\mathbf{w}_i = \mathbf{S}(\boldsymbol{\eta})\mathbf{D}(\boldsymbol{\eta})\boldsymbol{\psi}_i, \qquad \boldsymbol{\psi}_i \mid \boldsymbol{\eta}, \sigma^2 \sim \mathcal{MN}_{(k-3)\times 2}\left(\mathbf{0}, \sigma^2\left(\mathbf{D}(\boldsymbol{\eta})^\top \mathbf{S}(\boldsymbol{\eta}) \mathbf{D}(\boldsymbol{\eta})\right)^{-1}, \mathbf{I}_2\right),
+\]</span> where <span class="math inline">\(\mathbf{S}(\boldsymbol{\eta})\)</span> has entries <span class="math inline">\(\kappa(\boldsymbol{\eta}_h - \boldsymbol{\eta}_l)\)</span> and <span class="math inline">\(\mathbf{D}(\boldsymbol{\eta})\)</span> is an orthonormal basis of the null space of <span class="math inline">\((\mathbf{1}_k, \boldsymbol{\eta})^\top\)</span>. Integrating out <span class="math inline">\(\boldsymbol{\psi}_i\)</span> gives <span class="math display">\[
+\mathrm{vec}(\mathbf{X}_i) \mid \alpha_i, \lambda_i, \mathbf{t}_i, \boldsymbol{\eta}, \sigma^2, \boldsymbol{\Sigma} \sim \mathcal{N}_{2k}\left(\boldsymbol{m}_i, \alpha_i^2\left[\mathbf{R}(\lambda_i)^\top \boldsymbol{\Sigma} \mathbf{R}(\lambda_i) \otimes \mathbf{I}_k + \sigma^2\,\mathbf{I}_2 \otimes \boldsymbol{\Omega}(\boldsymbol{\eta})\right]\right),
+\]</span> with <span class="math inline">\(\boldsymbol{m}_i = \mathrm{vec}\left(\alpha_i \boldsymbol{\eta} \mathbf{R}(\lambda_i) + \mathbf{1}_k \mathbf{t}_i^\top\right)\)</span> and <span class="math inline">\(\boldsymbol{\Omega}(\boldsymbol{\eta}) = \mathbf{S}\mathbf{D}(\mathbf{D}^\top\mathbf{S}\mathbf{D})^{-1}\mathbf{D}^\top\mathbf{S}\)</span>. The warping term correlates points that are close in the plane, while the residual term plays the role of a nugget, independent across points but with a free <span class="math inline">\(2\times 2\)</span> covariance between the two coordinates.</p>
+<h2 id="application">Application</h2>
+<p>The main application concerns 390 fish of four species of the genus <em>Diplodus</em>, juveniles and adults, each described by 19 landmarks along the body outline. Fitting the model to each species and life stage, about two thirds of the variability among the eight mean shapes is due to the life stage, so that species at the same stage are closer to each other than the same species at different stages. A joint fit for <em>D. sargus</em> shows that the estimated sizes separate juveniles from adults. We also study the leaves of juvenile European beech trees grown in an experiment with different species mixtures and water and nitrogen treatments: the effect of the mixture on the shape is small, while the treatments have a comparable or larger effect. A last example uses fossil trilobite outlines.</p>
+
+
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+  tabsets.forEach(function(tabset) {
+    const tabby = new Tabby('#' + tabset.id);
+  });
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/gianlucamastrantonio\.github\.io");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'light-border',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+
+
+
+
+</body></html>
