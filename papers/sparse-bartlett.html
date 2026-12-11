@@ -8,7 +8,7 @@
 
 <meta name="description" content="Summary of a preprint introducing the Sparse-Bartlett distribution, a prior on precision matrices with an arbitrary sparsity pattern.">
 
-<title>A new hierarchical distribution on arbitrary sparse precision matrices – Gianluca Mastrantonio</title>
+<title>A Cholesky construction for sparse precision matrices: the Sparse-Bartlett distribution – Gianluca Mastrantonio</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -64,10 +64,10 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../styles/site.css">
-<meta property="og:title" content="A new hierarchical distribution on arbitrary sparse precision matrices – Gianluca Mastrantonio">
+<meta property="og:title" content="A Cholesky construction for sparse precision matrices: the Sparse-Bartlett distribution – Gianluca Mastrantonio">
 <meta property="og:description" content="Summary of a preprint introducing the Sparse-Bartlett distribution, a prior on precision matrices with an arbitrary sparsity pattern.">
 <meta property="og:site_name" content="Gianluca Mastrantonio">
-<meta name="twitter:title" content="A new hierarchical distribution on arbitrary sparse precision matrices – Gianluca Mastrantonio">
+<meta name="twitter:title" content="A Cholesky construction for sparse precision matrices: the Sparse-Bartlett distribution – Gianluca Mastrantonio">
 <meta name="twitter:description" content="Summary of a preprint introducing the Sparse-Bartlett distribution, a prior on precision matrices with an arbitrary sparsity pattern.">
 <meta name="twitter:card" content="summary">
 </head>
@@ -173,37 +173,46 @@ window.Quarto = {
 </script>
 
 <header id="title-block-header">
-<h1 class="title">A new hierarchical distribution on arbitrary sparse precision matrices</h1>
+<h1 class="title">A Cholesky construction for sparse precision matrices: the Sparse-Bartlett distribution</h1>
 
 </header>
 
 
 <div class="paper-meta">
-<p>Mastrantonio G., Alaimo Di Loro P., Mingione M. (2025). Preprint, <a href="https://arxiv.org/abs/2506.09607">arXiv:2506.09607</a></p>
+<p>Mastrantonio G., Alaimo Di Loro P., Mingione M. (2026). Preprint, <a href="https://arxiv.org/abs/2612.16793">arXiv:2612.16793</a></p>
 </div>
 <h2 id="summary">Summary</h2>
-<p>In a Gaussian graphical model a missing edge of the graph corresponds to a zero in the precision matrix. We introduce a general method to build distributions on precision matrices with an arbitrary sparsity pattern. Given the graph and an ordering of the variables, the constrained entries of the Cholesky factor are computed recursively from the free ones, so that each missing edge gives a zero in the precision matrix. The free entries are generated from independent auxiliary variables, adapting the Bartlett decomposition of the Wishart distribution.</p>
-<p>This ordered prior gives back the Wishart for complete graphs and the G-Wishart for chordal graphs. Averaging it over all the orderings of the variables we obtain the Sparse-Bartlett distribution, which does not depend on the ordering. When the graph is unknown we add a spike and slab prior and use a Metropolis-within-Gibbs sampler to infer the graph and the precision matrix together.</p>
+<p>In a Gaussian graphical model a missing edge of the graph corresponds to a zero in the precision matrix. We introduce a general method to build distributions on precision matrices with an arbitrary sparsity pattern by working on their Cholesky factor. Given the graph and an ordering of the variables, the constrained entries of the Cholesky factor are computed recursively from the free ones so that each missing edge gives a zero in the precision matrix. Any proper distribution on the free entries then gives a proper distribution on the precision matrix, with no normalizing constant to compute. We generate the free entries from independent auxiliary variables, adapting the Bartlett decomposition of the Wishart distribution.</p>
+<p>This ordered prior gives back the Wishart for complete graphs and the G-Wishart for chordal graphs. Averaging it over all the orderings of the variables we obtain the Sparse-Bartlett distribution, which does not depend on the ordering. When the graph is unknown we add a spike and slab prior and use a Metropolis-within-Gibbs sampler to infer the graph and the precision matrix together. In simulations the new prior recovers the graph at least as well as the G-Wishart, and it predicts held-out values more accurately both in simulations and in a gene expression study.</p>
 <h2 id="technical-description">Technical description</h2>
-<p>Let <span class="math inline">\(\Lambda = QQ^\top\)</span> be the precision matrix, with <span class="math inline">\(Q\)</span> its lower-triangular Cholesky factor, and let <span class="math inline">\(Z\)</span> be the binary matrix of the graph, with <span class="math inline">\(z_{jk} = 0\)</span> if and only if <span class="math inline">\(\lambda_{jk} = 0\)</span>. Since <span class="math inline">\(\lambda_{jk} = \sum_{t=1}^{k-1} q_{jt} q_{kt} + q_{jk} q_{kk}\)</span>, a missing edge is obtained by fixing the corresponding entry of <span class="math inline">\(Q\)</span> to <span class="math display">\[
+<p>Let <span class="math inline">\(\Lambda = QQ^\top\)</span> be the precision matrix, with <span class="math inline">\(Q\)</span> its lower-triangular Cholesky factor, and let <span class="math inline">\(Z\)</span> be the symmetric binary matrix of the graph, with <span class="math inline">\(z_{jk} = 0\)</span> if and only if <span class="math inline">\(\lambda_{jk} = 0\)</span>. Let <span class="math inline">\(\mathcal{Z}_k\)</span> be the set of rows <span class="math inline">\(j &gt; k\)</span> with <span class="math inline">\(z_{jk} = 1\)</span> and <span class="math inline">\(z_k = |\mathcal{Z}_k|\)</span> the number of free entries below the diagonal in column <span class="math inline">\(k\)</span>. Since for <span class="math inline">\(j &gt; k\)</span> we have <span class="math inline">\(\lambda_{jk} = \sum_{t=1}^{k-1} q_{jt} q_{kt} + q_{jk} q_{kk}\)</span>, a missing edge is obtained by fixing the corresponding entry of <span class="math inline">\(Q\)</span> to <span class="math display">\[
 q_{jk} = q^*_{jk}(Q_{1:k-1}, q_{kk}) = -\frac{1}{q_{kk}} \sum_{t=1}^{k-1} q_{jt}\, q_{kt} ,
-\]</span> computed column by column from the free entries. Any proper distribution on the free entries therefore induces a proper distribution on precision matrices with the sparsity pattern of <span class="math inline">\(Z\)</span>, and no intractable normalizing constant is involved. Following the Bartlett decomposition of the Wishart, the ordered Sparse-Bartlett (OSB) distribution sets <span class="math display">\[
+\]</span> which is zero for <span class="math inline">\(k = 1\)</span>. Proceeding column by column, the diagonal and the free entries determine all the constrained ones, and this map is a bijection between the free Cholesky coordinates and the positive definite matrices with the sparsity pattern of <span class="math inline">\(Z\)</span>. Any proper distribution on the free entries therefore induces a proper distribution on <span class="math inline">\(\Lambda\)</span>, and no intractable normalizing constant is involved.</p>
+<p>Following the Bartlett decomposition of the Wishart with scale matrix <span class="math inline">\(S = \Psi\Psi^\top\)</span>, the ordered Sparse-Bartlett (OSB) distribution sets <span class="math display">\[
 q_{kk}^2 \mid Z \sim \text{Ga}\left( \frac{\nu + z_k}{2}, \frac{1}{2\psi_{kk}^2} \right),
-\]</span> where <span class="math inline">\(z_k\)</span> is the number of free entries below the diagonal in column <span class="math inline">\(k\)</span>, and gives the free off-diagonal entries of each column the Gaussian distribution of the Bartlett decomposition conditional on the constrained ones. For complete and chordal graphs the OSB reduces to the Wishart and to the G-Wishart.</p>
-<p>The OSB depends on the ordering of the variables. The Sparse-Bartlett (SB) removes this dependence by averaging over a uniform permutation matrix <span class="math inline">\(D\)</span>, <span class="math display">\[
+\]</span> so that the degrees of freedom of each column count only its free entries. The free off-diagonal entries <span class="math inline">\(q_{k,\mathcal{Z}_k}\)</span> of each column get the Gaussian distribution of the Bartlett decomposition, <span class="math inline">\(q_k \mid q_{kk} \sim N_{p-k}\left( \frac{q_{kk}}{\psi_{kk}} \psi_k, \Psi_{kk}\Psi_{kk}^\top \right)\)</span>, conditional on the constrained entries of the same column. We write <span class="math inline">\(\Lambda \mid Z \sim \text{OSB}_p(\nu, S, Z)\)</span>. With <span class="math inline">\(S = \psi^2 I_p\)</span> the density is <span class="math display">\[
+\pi(\Lambda \mid Z) \propto |\Lambda|^{(\nu-2)/2} \exp\left\{ -\frac{\text{tr}(\Lambda) - R_Z(C(\Lambda))}{2\psi^2} \right\}, \qquad R_Z(Q) = \sum_{k=1}^{p-1} \sum_{j \notin \mathcal{Z}_k} q_{jk}^2 ,
+\]</span> where <span class="math inline">\(C(\Lambda)\)</span> is the Cholesky factor of <span class="math inline">\(\Lambda\)</span>, so the OSB penalizes only the squared free Cholesky entries while the G-Wishart also penalizes the constrained ones. For a complete graph <span class="math inline">\(R_Z = 0\)</span> and the OSB is the Wishart. For a chordal graph with a perfect elimination ordering every constrained entry is zero, and the OSB coincides with the G-Wishart.</p>
+<p>In general the OSB depends on the ordering of the variables. The Sparse-Bartlett (SB) removes this dependence by averaging over a uniform permutation matrix <span class="math inline">\(D\)</span>, <span class="math display">\[
 \begin{gathered}
 \Lambda = D^\top \Lambda^D D, \\
 \Lambda^D \mid D, Z \sim \text{OSB}_p\left(\nu, DSD^\top, DZD^\top\right), \\
-D \sim \text{Unif}(\mathcal{D}_p)
+D \sim \text{Unif}(\mathcal{D}_p),
 \end{gathered}
-\]</span> and is equivariant under permutations of the variables. When the graph is unknown, the edges get a spike and slab prior with Bernoulli indicators.</p>
+\]</span> and is equivariant under permutations of the variables: if <span class="math inline">\(\Lambda \sim \text{SB}_p(\nu, S, Z)\)</span> then <span class="math inline">\(P\Lambda P^\top \sim \text{SB}_p(\nu, PSP^\top, PZP^\top)\)</span> for any permutation matrix <span class="math inline">\(P\)</span>. When the graph is unknown the model is <span class="math display">\[
+\begin{gathered}
+Y_i \mid \Lambda \sim N_p\left(0, \Lambda^{-1}\right), \quad i = 1, \dots, n, \\
+\Lambda \mid Z \sim \text{SB}_p(\nu, S, Z), \\
+z_{jk} \sim \text{Ber}(\pi_{jk}), \quad 1 \leq k &lt; j \leq p .
+\end{gathered}
+\]</span></p>
 <h2 id="application">Application</h2>
-<p>In simulations the proposed prior generally recovers the graph better than the G-Wishart. It also gives more accurate predictions of held-out values, both in simulations and in a gene expression study.</p>
+<p>In simulations with <span class="math inline">\(p \in \{25, 50\}\)</span> variables, <span class="math inline">\(n \in \{50, 100\}\)</span> observations and banded or random sparsity patterns, we compare the SB with the G-Wishart and with CLIME. With complete data the SB recovers the graph at least as well as the G-Wishart in all scenarios, with a similar Kullback-Leibler discrepancy from the true precision matrix, and better than CLIME in all scenarios but one. When 10% of the values are held out, the SB predicts them with a lower CRPS than the G-Wishart in all scenarios. We also analyse gene expression data of B-lymphocyte cells from 60 individuals, with the 50 most variable genes and with all 100 genes. Here the SB predicts the held-out values better than the G-Wishart and estimates sparser graphs.</p>
 <h2 id="software">Software</h2>
 <p>The model is implemented in the Julia package <a href="https://github.com/GianlucaMastrantonio/SparseBartlettPackage">SparseBartlettPackage</a>.</p>
 
 <div class="last-updated">
-<p>Last updated: 7 December 2026</p>
+<p>Last updated: 11 December 2026</p>
 </div>
 
 <script id="quarto-html-after-body" type="application/javascript">
