@@ -35,7 +35,7 @@ a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 0.15em; }
 
 /* Sidebar: name, role, page links and contacts */
-.site-header { position: fixed; top: 4rem; width: 15rem; margin-left: -18rem; font-size: 0.92rem; }
+.site-header { position: fixed; top: 4rem; width: 15rem; margin-left: -18rem; font-size: 0.92rem; max-height: calc(100vh - 5rem); overflow-y: auto; }
 .site-name { display: block; font-size: 1.3rem; font-weight: 600; line-height: 1.25; color: var(--text); }
 .site-name:hover { text-decoration: none; }
 .site-role { color: var(--muted); margin-top: 0.6rem; line-height: 1.45; }
@@ -43,14 +43,18 @@ a:hover { text-decoration: underline; text-underline-offset: 0.15em; }
 .site-nav a { display: block; color: var(--muted); padding: 0.1rem 0; }
 .site-nav a.current { color: var(--text); }
 .site-contacts { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
-.site-contacts a, .site-contacts span { display: table; margin-bottom: 0.2rem; }
+.site-contacts a, .site-more a { display: table; margin-bottom: 0.2rem; }
 
 /* Narrow screens: sidebar goes back on top */
 @media (max-width: 52rem) {
   body { padding: 2.5rem 1.5rem; }
-  .site-header { position: static; width: auto; margin: 0 0 2.5rem; }
+  .site-header { position: static; width: auto; margin: 0 0 2.5rem; max-height: none; overflow-y: visible; }
   .site-nav a { display: inline-block; margin-right: 1rem; }
-  .site-contacts a, .site-contacts span { display: inline-block; margin-right: 1rem; }
+  .site-contacts a, .site-more a { display: inline-block; margin-right: 1rem; }
+  /* header.html moves this block to the end of the page */
+  .js .site-header .site-more { display: none; }
+  body > .site-more { margin-top: 1rem; font-size: 0.92rem; }
+  .theme-toggle { display: block; }
 }
 
 /* Page title and sections */
@@ -78,6 +82,9 @@ li { margin-bottom: 0.3rem; }
 /* Placeholder marker for content still to be written (remove before publishing) */
 .todo { background: rgba(220, 70, 70, 0.35); color: #ffffff; padding: 0 0.2rem; }
 .home #title-block-header { display: none; }
+
+/* Links to the sections at the top of the Publications page */
+.section-links { color: var(--muted); font-size: 0.95rem; }
 
 /* Publication lists */
 .pub-list ul { padding-left: 0; list-style: none; }
@@ -125,6 +132,10 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width:
 .collab-view h3 { font-style: normal; color: var(--text); margin-bottom: 0.1rem; }
 .collab-aff { color: var(--muted); font-size: 0.92rem; }
 .collab-view ul { margin-top: 0.4rem; }
+.collab-panel h3 + p { margin: 0; }
+#collab-person a.collab-link.active { color: var(--strong); font-weight: 600; }
+#collab-theme h3 + p { margin: 0; }
+.collab-papers summary { color: var(--accent); font-size: 0.92rem; cursor: pointer; width: fit-content; }
 
 /* Separator before the proceedings on the Publications page */
 hr { border: none; border-top: 1px solid var(--rule); margin: 3rem 0 1rem; }

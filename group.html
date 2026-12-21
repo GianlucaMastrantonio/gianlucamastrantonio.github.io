@@ -48,6 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <script>
   // Theme: dark by default, light if the visitor chose it (remembered in localStorage)
   (function () {
+    document.documentElement.classList.add("js");
     var t = null;
     try { t = localStorage.getItem("theme"); } catch (e) {}
     if (t === "light") document.documentElement.setAttribute("data-theme", "light");
@@ -73,13 +74,15 @@ ul.task-list li input[type="checkbox"] {
   <div class="site-contacts">
     <a class="email" data-user="gianluca.mastrantonio" data-domain="polito.it" href="#">email</a>
     <a href="./cv/Mastrantonio_CV.pdf">CV (PDF)</a>
+  </div>
+  <div class="site-more">
     <a href="https://scholar.google.com/citations?user=wtsy_fQAAAAJ">Google Scholar</a>
     <a href="https://orcid.org/0000-0002-2963-6729">ORCID</a>
     <a href="https://github.com/GianlucaMastrantonio">GitHub</a>
     <a href="https://arxiv.org/search/stat?searchtype=author&amp;query=Mastrantonio,+G">arXiv</a>
     <a href="https://www.polito.it/personale?p=041089">Politecnico page</a>
+    <button class="theme-toggle" type="button"></button>
   </div>
-  <button class="theme-toggle" type="button"></button>
 </header>
 <script>
   // Mark the link of the current page and show the sub-menu of Side projects
@@ -114,6 +117,18 @@ ul.task-list li input[type="checkbox"] {
     label();
   })();
 
+  // Narrow screens: profile links and theme button go to the end of the page
+  document.addEventListener("DOMContentLoaded", function () {
+    var more = document.querySelector(".site-more");
+    var narrow = window.matchMedia("(max-width: 52rem)");
+    function place() {
+      if (narrow.matches) document.body.appendChild(more);
+      else document.querySelector(".site-header").appendChild(more);
+    }
+    narrow.addEventListener("change", place);
+    place();
+  });
+
   // Collaborators on the Group page: switch between the view by person and by theme
   document.addEventListener("DOMContentLoaded", function () {
     var buttons = document.querySelectorAll(".collab-toggle button");
@@ -125,9 +140,24 @@ ul.task-list li input[type="checkbox"] {
       try { localStorage.setItem("collabView", view); } catch (e) {}
     }
     buttons.forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.view); }); });
-    document.querySelectorAll("a.collab-link").forEach(function (a) {
-      a.addEventListener("click", function () { show("person"); });
+    // Names one after the other: a click shows the panel of that person, a second click closes it
+    var links = document.querySelectorAll("a.collab-link");
+    function open(id) {
+      document.querySelectorAll(".collab-panel").forEach(function (p) {
+        p.style.display = p.id === id ? "" : "none";
+      });
+      links.forEach(function (a) { a.classList.toggle("active", a.hash === "#" + id); });
+    }
+    links.forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        var fromTheme = a.closest("#collab-theme") !== null;
+        open(a.classList.contains("active") && !fromTheme ? null : a.hash.slice(1));
+        show("person");
+        if (fromTheme) document.querySelector(".collab-toggle").scrollIntoView();
+      });
     });
+    open(null);
     var v = "person";
     try { v = localStorage.getItem("collabView") || "person"; } catch (e) {}
     show(v);
@@ -174,7 +204,9 @@ By theme
 </button>
 </div>
 <div id="collab-person" class="collab-view">
-<h3 id="c-giovanna-jona-lasinio"><a href="https://www.dss.uniroma1.it/en/node/5676">Giovanna Jona Lasinio</a></h3>
+<p><a href="#c-giovanna-jona-lasinio" class="collab-link">Giovanna Jona Lasinio</a> · <a href="#c-alessio-pollice" class="collab-link">Alessio Pollice</a> · <a href="#c-daniele-ventura" class="collab-link">Daniele Ventura</a> · <a href="#c-edoardo-casoli" class="collab-link">Edoardo Casoli</a> · <a href="#c-enrico-bibbona" class="collab-link">Enrico Bibbona</a> · <a href="#c-gian-mario-sangiovanni" class="collab-link">Gian Mario Sangiovanni</a> · <a href="#c-paolo-ciucci" class="collab-link">Paolo Ciucci</a> · <a href="#c-antonello-maruotti" class="collab-link">Antonello Maruotti</a> · <a href="#c-daniele-poggio" class="collab-link">Daniele Poggio</a> · <a href="#c-mauro-gasparini" class="collab-link">Mauro Gasparini</a> · <a href="#c-alan-e-gelfand" class="collab-link">Alan E. Gelfand</a> · <a href="#c-marco-mingione" class="collab-link">Marco Mingione</a> · <a href="#c-martina-amongero" class="collab-link">Martina Amongero</a> · <a href="#c-clara-grazian" class="collab-link">Clara Grazian</a> · <a href="#c-hiu-ching-anastasia-yip" class="collab-link">Hiu Ching (Anastasia) Yip</a> · <a href="#c-marco-gamba" class="collab-link">Marco Gamba</a> · <a href="#c-pierfrancesco-alaimo-di-loro" class="collab-link">Pierfrancesco Alaimo Di Loro</a> · <a href="#c-riccardo-racca" class="collab-link">Riccardo Racca</a> · <a href="#c-shogo-kato" class="collab-link">Shogo Kato</a> · <a href="#c-thomas-kneib" class="collab-link">Thomas Kneib</a></p>
+<div id="c-giovanna-jona-lasinio" class="collab-panel">
+<h3 id="giovanna-jona-lasinio"><a href="https://www.dss.uniroma1.it/en/node/5676">Giovanna Jona Lasinio</a></h3>
 <p><span class="collab-aff">Sapienza University of Rome</span></p>
 <ul>
 <li><a href="https://arxiv.org/abs/2612.14989">Bayesian shape analysis of closed outlines with a latent spline boundary and thin-plate spline warping</a> (2026), preprint. <a href="./papers/closed-outlines.html" class="summary-btn">Summary</a></li>
@@ -183,7 +215,9 @@ By theme
 <li><a href="https://doi.org/10.1007/s10651-026-00732-7">Integrating deep learning and spatial statistics in marine ecosystem monitoring</a> (2026), <em>Environmental and Ecological Statistics</em>.</li>
 <li><span class="collab-aff">15 more on the <a href="./publications.html">Publications</a> page</span></li>
 </ul>
-<h3 id="c-alessio-pollice"><a href="https://www.uniba.it/it/docenti/pollice-alessio">Alessio Pollice</a></h3>
+</div>
+<div id="c-alessio-pollice" class="collab-panel">
+<h3 id="alessio-pollice"><a href="https://www.uniba.it/it/docenti/pollice-alessio">Alessio Pollice</a></h3>
 <p><span class="collab-aff">University of Bari Aldo Moro</span></p>
 <ul>
 <li><a href="https://doi.org/10.1007/s10651-026-00732-7">Integrating deep learning and spatial statistics in marine ecosystem monitoring</a> (2026), <em>Environmental and Ecological Statistics</em>.</li>
@@ -192,7 +226,9 @@ By theme
 <li><a href="https://doi.org/10.1016/j.ecolind.2023.110209">Detecting trends in seagrass cover through aerial imagery interpretation: historical dynamics of a <em>Posidonia oceanica</em> meadow subjected to anthropogenic disturbance</a> (2023), <em>Ecological Indicators</em>.</li>
 <li><span class="collab-aff">4 more on the <a href="./publications.html">Publications</a> page</span></li>
 </ul>
-<h3 id="c-daniele-ventura"><a href="https://research.uniroma1.it/user/2887">Daniele Ventura</a></h3>
+</div>
+<div id="c-daniele-ventura" class="collab-panel">
+<h3 id="daniele-ventura"><a href="https://research.uniroma1.it/user/2887">Daniele Ventura</a></h3>
 <p><span class="collab-aff">Sapienza University of Rome</span></p>
 <ul>
 <li><a href="https://doi.org/10.1007/s10651-026-00732-7">Integrating deep learning and spatial statistics in marine ecosystem monitoring</a> (2026), <em>Environmental and Ecological Statistics</em>.</li>
@@ -201,7 +237,9 @@ By theme
 <li><a href="https://doi.org/10.1016/j.jenvman.2025.124589">Detecting habitat preferences and monitoring population dynamics of sea cucumbers in coastal ecosystems through underwater photogrammetry</a> (2025), <em>Journal of Environmental Management</em>.</li>
 <li><span class="collab-aff">1 more on the <a href="./publications.html">Publications</a> page</span></li>
 </ul>
-<h3 id="c-edoardo-casoli"><a href="https://research.uniroma1.it/en/researcher/a1975824ecf78744d8480467a8785e1eb525627abb4c58a68c62d0e4">Edoardo Casoli</a></h3>
+</div>
+<div id="c-edoardo-casoli" class="collab-panel">
+<h3 id="edoardo-casoli"><a href="https://research.uniroma1.it/en/researcher/a1975824ecf78744d8480467a8785e1eb525627abb4c58a68c62d0e4">Edoardo Casoli</a></h3>
 <p><span class="collab-aff">Sapienza University of Rome</span></p>
 <ul>
 <li><a href="https://doi.org/10.1002/env.70096">Modeling benthic animals in space and time using Bayesian point process with cross validation: the case of holoturians</a> (2026), <em>Environmetrics</em>.</li>
@@ -210,7 +248,9 @@ By theme
 <li><a href="https://doi.org/10.1016/j.ecolind.2023.110209">Detecting trends in seagrass cover through aerial imagery interpretation: historical dynamics of a <em>Posidonia oceanica</em> meadow subjected to anthropogenic disturbance</a> (2023), <em>Ecological Indicators</em>.</li>
 <li><span class="collab-aff">1 more on the <a href="./publications.html">Publications</a> page</span></li>
 </ul>
-<h3 id="c-enrico-bibbona"><a href="https://www.polito.it/en/staff?p=013543">Enrico Bibbona</a></h3>
+</div>
+<div id="c-enrico-bibbona" class="collab-panel">
+<h3 id="enrico-bibbona"><a href="https://www.polito.it/en/staff?p=013543">Enrico Bibbona</a></h3>
 <p><span class="collab-aff">Politecnico di Torino</span></p>
 <ul>
 <li><a href="https://doi.org/10.1093/jrsssc/qlaf057">Bayesian inference for latent spectral shapes</a> (2025), <em>Journal of the Royal Statistical Society Series C: Applied Statistics</em>. <a href="./papers/latent-spectral-shapes.html" class="summary-btn">Summary</a></li>
@@ -219,7 +259,9 @@ By theme
 <li><a href="https://arxiv.org/abs/2505.03083">BayVel: a Bayesian framework for RNA velocity estimation in single-cell transcriptomics</a> (2025), preprint.</li>
 <li><span class="collab-aff">1 more on the <a href="./publications.html">Publications</a> page</span></li>
 </ul>
-<h3 id="c-gian-mario-sangiovanni"><a href="https://phd.uniroma1.it/web/GIAN-MARIO-SANGIOVANNI_nP1889445_EN.aspx">Gian Mario Sangiovanni</a></h3>
+</div>
+<div id="c-gian-mario-sangiovanni" class="collab-panel">
+<h3 id="gian-mario-sangiovanni"><a href="https://phd.uniroma1.it/web/GIAN-MARIO-SANGIOVANNI_nP1889445_EN.aspx">Gian Mario Sangiovanni</a></h3>
 <p><span class="collab-aff">Sapienza University of Rome</span></p>
 <ul>
 <li><a href="https://arxiv.org/abs/2612.14989">Bayesian shape analysis of closed outlines with a latent spline boundary and thin-plate spline warping</a> (2026), preprint. <a href="./papers/closed-outlines.html" class="summary-btn">Summary</a></li>
@@ -228,7 +270,9 @@ By theme
 <li><a href="https://doi.org/10.1002/rse2.70051">Automated object detection based on YOLOv11 for monitoring benthic population dynamics: a new approach combining photogrammetry and open-source GIS tools applied to sea cucumbers</a> (2026), <em>Remote Sensing in Ecology and Conservation</em>.</li>
 <li><span class="collab-aff">1 more on the <a href="./publications.html">Publications</a> page</span></li>
 </ul>
-<h3 id="c-paolo-ciucci"><a href="https://phd.uniroma1.it/web/PAOLO-CIUCCI_nC167_EN.aspx">Paolo Ciucci</a></h3>
+</div>
+<div id="c-paolo-ciucci" class="collab-panel">
+<h3 id="paolo-ciucci"><a href="https://phd.uniroma1.it/web/PAOLO-CIUCCI_nC167_EN.aspx">Paolo Ciucci</a></h3>
 <p><span class="collab-aff">Sapienza University of Rome</span></p>
 <ul>
 <li><a href="https://doi.org/10.1002/ecog.07979">The diel niche of brown bears: constraints on adaptive capacity in human-modified landscapes</a> (2025), <em>Ecography</em>.</li>
@@ -237,102 +281,230 @@ By theme
 <li><a href="https://doi.org/10.1016/j.ijppaw.2019.09.002">Correlates of parasites and pseudoparasites in wolves (<em>Canis lupus</em>) across continents: a comparison among Yellowstone (USA), Abruzzo (IT) and Mercantour (FR) national parks</a> (2019), <em>International Journal for Parasitology: Parasites and Wildlife</em>.</li>
 <li><span class="collab-aff">1 more on the <a href="./publications.html">Publications</a> page</span></li>
 </ul>
-<h3 id="c-antonello-maruotti"><a href="https://www.ku.ac.ae/college-people/antonello-maruotti/">Antonello Maruotti</a></h3>
+</div>
+<div id="c-antonello-maruotti" class="collab-panel">
+<h3 id="antonello-maruotti"><a href="https://www.ku.ac.ae/college-people/antonello-maruotti/">Antonello Maruotti</a></h3>
 <p><span class="collab-aff">Khalifa University</span></p>
 <ul>
 <li><a href="https://doi.org/10.5705/ss.202016.0067">Invariance properties and statistical inference for circular data</a> (2019), <em>Statistica Sinica</em>. <a href="./papers/circular-invariance.html" class="summary-btn">Summary</a></li>
 <li><a href="https://doi.org/10.1007/s00477-015-1183-5">A time-dependent extension of the projected normal regression model for longitudinal circular data based on a hidden Markov heterogeneity structure</a> (2016), <em>Stochastic Environmental Research and Risk Assessment</em>.</li>
 <li><a href="https://doi.org/10.1002/env.2326">Bayesian hidden Markov modelling using circular-linear general projected normal distribution</a> (2015), <em>Environmetrics</em>.</li>
 </ul>
-<h3 id="c-daniele-poggio"><a href="https://www.polito.it/en/staff?p=daniele.poggio">Daniele Poggio</a></h3>
+</div>
+<div id="c-daniele-poggio" class="collab-panel">
+<h3 id="daniele-poggio"><a href="https://www.polito.it/en/staff?p=daniele.poggio">Daniele Poggio</a></h3>
 <p><span class="collab-aff">Politecnico di Torino</span></p>
 <ul>
 <li><a href="https://doi.org/10.1002/env.70096">Modeling benthic animals in space and time using Bayesian point process with cross validation: the case of holoturians</a> (2026), <em>Environmetrics</em>.</li>
 <li><a href="https://doi.org/10.1002/rse2.70051">Automated object detection based on YOLOv11 for monitoring benthic population dynamics: a new approach combining photogrammetry and open-source GIS tools applied to sea cucumbers</a> (2026), <em>Remote Sensing in Ecology and Conservation</em>.</li>
 <li><a href="https://doi.org/10.1016/j.jenvman.2025.124589">Detecting habitat preferences and monitoring population dynamics of sea cucumbers in coastal ecosystems through underwater photogrammetry</a> (2025), <em>Journal of Environmental Management</em>.</li>
 </ul>
-<h3 id="c-mauro-gasparini"><a href="https://www.polito.it/en/staff?p=002692">Mauro Gasparini</a></h3>
+</div>
+<div id="c-mauro-gasparini" class="collab-panel">
+<h3 id="mauro-gasparini"><a href="https://www.polito.it/en/staff?p=002692">Mauro Gasparini</a></h3>
 <p><span class="collab-aff">Politecnico di Torino</span></p>
 <ul>
 <li><a href="https://doi.org/10.1002/bimj.70058">Estimating the optimal time to perform a positron emission tomography with prostate-specific membrane antigen in prostatectomized patients, based on data from clinical practice</a> (2025), <em>Biometrical Journal</em>.</li>
 <li><a href="https://doi.org/10.1101/2023.04.27.23289192">Estimating the contagiousness ratio between two viral strains</a> (2023), preprint.</li>
 <li><a href="https://doi.org/10.1002/sim.8060">Predictive probability of success using surrogate endpoints</a> (2019), <em>Statistics in Medicine</em>.</li>
 </ul>
-<h3 id="c-alan-e-gelfand"><a href="https://scholars.duke.edu/person/alan">Alan E. Gelfand</a></h3>
+</div>
+<div id="c-alan-e-gelfand" class="collab-panel">
+<h3 id="alan-e.-gelfand"><a href="https://scholars.duke.edu/person/alan">Alan E. Gelfand</a></h3>
 <p><span class="collab-aff">Duke University</span></p>
 <ul>
 <li><a href="https://doi.org/10.1007/s00477-015-1163-9">The wrapped skew Gaussian process for analyzing spatio-temporal data</a> (2016), <em>Stochastic Environmental Research and Risk Assessment</em>.</li>
 <li><a href="https://doi.org/10.1007/s11749-015-0458-y">Spatio-temporal circular models with non-separable covariance structure</a> (2016), <em>TEST</em>.</li>
 </ul>
-<h3 id="c-marco-mingione"><a href="https://www.uniroma4.it/index.php/docenti/mingione-marco/?lang=en">Marco Mingione</a></h3>
+</div>
+<div id="c-marco-mingione" class="collab-panel">
+<h3 id="marco-mingione"><a href="https://www.uniroma4.it/index.php/docenti/mingione-marco/?lang=en">Marco Mingione</a></h3>
 <p><span class="collab-aff">University of Rome “Foro Italico”</span></p>
 <ul>
 <li><a href="https://arxiv.org/abs/2612.15281">Bayesian model selection for nonhomogeneous hidden semi-Markov models with a random number of regimes</a> (2026), preprint. <a href="./papers/hsmm-model-selection.html" class="summary-btn">Summary</a></li>
 <li><a href="https://arxiv.org/abs/2612.16793">A Cholesky construction for sparse precision matrices: the Sparse-Bartlett distribution</a> (2026), preprint. <a href="./papers/sparse-bartlett.html" class="summary-btn">Summary</a></li>
 </ul>
-<h3 id="c-martina-amongero"><a href="https://sites.google.com/view/amongeromartina/home">Martina Amongero</a></h3>
+</div>
+<div id="c-martina-amongero" class="collab-panel">
+<h3 id="martina-amongero"><a href="https://sites.google.com/view/amongeromartina/home">Martina Amongero</a></h3>
 <p><span class="collab-aff">Politecnico di Torino</span></p>
 <ul>
 <li><a href="https://arxiv.org/abs/2612.15281">Bayesian model selection for nonhomogeneous hidden semi-Markov models with a random number of regimes</a> (2026), preprint. <a href="./papers/hsmm-model-selection.html" class="summary-btn">Summary</a></li>
 <li><a href="https://doi.org/10.1002/bimj.70058">Estimating the optimal time to perform a positron emission tomography with prostate-specific membrane antigen in prostatectomized patients, based on data from clinical practice</a> (2025), <em>Biometrical Journal</em>.</li>
 </ul>
-<h3 id="c-clara-grazian"><a href="https://profiles.sydney.edu.au/clara.grazian">Clara Grazian</a></h3>
+</div>
+<div id="c-clara-grazian" class="collab-panel">
+<h3 id="clara-grazian"><a href="https://profiles.sydney.edu.au/clara.grazian">Clara Grazian</a></h3>
 <p><span class="collab-aff">University of Sydney</span></p>
 <ul>
 <li><a href="https://doi.org/10.1214/19-aoas1289">New formulation of the logistic-Gaussian process to analyze trajectory tracking data</a> (2019), <em>The Annals of Applied Statistics</em>. <a href="./papers/logistic-gaussian-process.html" class="summary-btn">Summary</a></li>
 </ul>
-<h3 id="c-hiu-ching-anastasia-yip"><a href="https://www.polito.it/didattica/dottorato-di-ricerca/alumni?p=067782">Hiu Ching (Anastasia) Yip</a></h3>
+</div>
+<div id="c-hiu-ching-anastasia-yip" class="collab-panel">
+<h3 id="hiu-ching-anastasia-yip"><a href="https://www.polito.it/didattica/dottorato-di-ricerca/alumni?p=067782">Hiu Ching (Anastasia) Yip</a></h3>
 <p><span class="collab-aff">Politecnico di Torino</span></p>
 <ul>
 <li><a href="https://doi.org/10.1093/jrsssc/qlaf057">Bayesian inference for latent spectral shapes</a> (2025), <em>Journal of the Royal Statistical Society Series C: Applied Statistics</em>. <a href="./papers/latent-spectral-shapes.html" class="summary-btn">Summary</a></li>
 </ul>
-<h3 id="c-marco-gamba"><a href="https://www.dbios.unito.it/persone/marco.gamba">Marco Gamba</a></h3>
+</div>
+<div id="c-marco-gamba" class="collab-panel">
+<h3 id="marco-gamba"><a href="https://www.dbios.unito.it/persone/marco.gamba">Marco Gamba</a></h3>
 <p><span class="collab-aff">University of Turin</span></p>
 <ul>
 <li><a href="https://doi.org/10.1093/jrsssc/qlaf057">Bayesian inference for latent spectral shapes</a> (2025), <em>Journal of the Royal Statistical Society Series C: Applied Statistics</em>. <a href="./papers/latent-spectral-shapes.html" class="summary-btn">Summary</a></li>
 </ul>
-<h3 id="c-pierfrancesco-alaimo-di-loro"><a href="https://lumsa.it/docenti/pierfrancesco-alaimo-di-loro">Pierfrancesco Alaimo Di Loro</a></h3>
+</div>
+<div id="c-pierfrancesco-alaimo-di-loro" class="collab-panel">
+<h3 id="pierfrancesco-alaimo-di-loro"><a href="https://lumsa.it/docenti/pierfrancesco-alaimo-di-loro">Pierfrancesco Alaimo Di Loro</a></h3>
 <p><span class="collab-aff">LUMSA University</span></p>
 <ul>
 <li><a href="https://arxiv.org/abs/2612.16793">A Cholesky construction for sparse precision matrices: the Sparse-Bartlett distribution</a> (2026), preprint. <a href="./papers/sparse-bartlett.html" class="summary-btn">Summary</a></li>
 </ul>
-<h3 id="c-riccardo-racca"><a href="https://www.polito.it/en/staff?p=riccardo.racca">Riccardo Racca</a></h3>
+</div>
+<div id="c-riccardo-racca" class="collab-panel">
+<h3 id="riccardo-racca"><a href="https://www.polito.it/en/staff?p=riccardo.racca">Riccardo Racca</a></h3>
 <p><span class="collab-aff">Politecnico di Torino</span></p>
 <ul>
 <li><a href="https://arxiv.org/abs/2612.15281">Bayesian model selection for nonhomogeneous hidden semi-Markov models with a random number of regimes</a> (2026), preprint. <a href="./papers/hsmm-model-selection.html" class="summary-btn">Summary</a></li>
 </ul>
-<h3 id="c-shogo-kato"><a href="https://www.ism.ac.jp/~skato/">Shogo Kato</a></h3>
+</div>
+<div id="c-shogo-kato" class="collab-panel">
+<h3 id="shogo-kato"><a href="https://www.ism.ac.jp/~skato/">Shogo Kato</a></h3>
 <p><span class="collab-aff">The Institute of Statistical Mathematics</span></p>
 <ul>
 <li><a href="https://arxiv.org/abs/2508.16432">An interpretable family of projected normal distributions and a related copula model for Bayesian analysis of hypertoroidal data</a> (2025), preprint. <a href="./papers/hypertoroidal-projected-normal.html" class="summary-btn">Summary</a></li>
 </ul>
-<h3 id="c-thomas-kneib"><a href="https://www.uni-goettingen.de/en/264255.html">Thomas Kneib</a></h3>
+</div>
+<div id="c-thomas-kneib" class="collab-panel">
+<h3 id="thomas-kneib"><a href="https://www.uni-goettingen.de/en/264255.html">Thomas Kneib</a></h3>
 <p><span class="collab-aff">University of Göttingen</span></p>
 <ul>
 <li><a href="https://arxiv.org/abs/2612.14989">Bayesian shape analysis of closed outlines with a latent spline boundary and thin-plate spline warping</a> (2026), preprint. <a href="./papers/closed-outlines.html" class="summary-btn">Summary</a></li>
 </ul>
 </div>
+</div>
 <div id="collab-theme" class="collab-view">
 <h3 id="directional-data">Directional data</h3>
 <p><a href="#c-giovanna-jona-lasinio" class="collab-link">Giovanna Jona Lasinio</a> · <a href="#c-antonello-maruotti" class="collab-link">Antonello Maruotti</a> · <a href="#c-alan-e-gelfand" class="collab-link">Alan E. Gelfand</a> · <a href="#c-shogo-kato" class="collab-link">Shogo Kato</a></p>
+<details class="collab-papers">
+<summary>
+Joint papers
+</summary>
+<ul>
+<li><a href="https://arxiv.org/abs/2508.16432">An interpretable family of projected normal distributions and a related copula model for Bayesian analysis of hypertoroidal data</a> (2025), preprint. <a href="./papers/hypertoroidal-projected-normal.html" class="summary-btn">Summary</a></li>
+<li><a href="https://doi.org/10.5705/ss.202016.0067">Invariance properties and statistical inference for circular data</a> (2019), <em>Statistica Sinica</em>. <a href="./papers/circular-invariance.html" class="summary-btn">Summary</a></li>
+<li><a href="https://doi.org/10.1080/00949655.2020.1725008">CircSpaceTime: an R package for spatial and spatio-temporal modelling of circular data</a> (2020), <em>Journal of Statistical Computation and Simulation</em>.</li>
+<li><a href="https://doi.org/10.1007/s00477-017-1416-x">Distributions-oriented wind forecast verification by a hidden Markov model for multivariate circular-linear data</a> (2018), <em>Stochastic Environmental Research and Risk Assessment</em>.</li>
+<li><a href="https://doi.org/10.1007/s11749-018-0622-2">Comments on: Process modeling for slope and aspect with application to elevation data maps</a> (2018), <em>TEST</em>.</li>
+<li><a href="https://doi.org/10.1007/s00477-015-1163-9">The wrapped skew Gaussian process for analyzing spatio-temporal data</a> (2016), <em>Stochastic Environmental Research and Risk Assessment</em>.</li>
+<li><a href="https://doi.org/10.1007/s11749-015-0458-y">Spatio-temporal circular models with non-separable covariance structure</a> (2016), <em>TEST</em>.</li>
+<li><a href="https://doi.org/10.1007/s00477-015-1183-5">A time-dependent extension of the projected normal regression model for longitudinal circular data based on a hidden Markov heterogeneity structure</a> (2016), <em>Stochastic Environmental Research and Risk Assessment</em>.</li>
+<li><a href="https://doi.org/10.1002/env.2326">Bayesian hidden Markov modelling using circular-linear general projected normal distribution</a> (2015), <em>Environmetrics</em>.</li>
+</ul>
+</details>
 <h3 id="animal-movement">Animal movement</h3>
 <p><a href="#c-enrico-bibbona" class="collab-link">Enrico Bibbona</a> · <a href="#c-paolo-ciucci" class="collab-link">Paolo Ciucci</a> · <a href="#c-marco-mingione" class="collab-link">Marco Mingione</a> · <a href="#c-martina-amongero" class="collab-link">Martina Amongero</a> · <a href="#c-clara-grazian" class="collab-link">Clara Grazian</a> · <a href="#c-riccardo-racca" class="collab-link">Riccardo Racca</a></p>
+<details class="collab-papers">
+<summary>
+Joint papers
+</summary>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.15281">Bayesian model selection for nonhomogeneous hidden semi-Markov models with a random number of regimes</a> (2026), preprint. <a href="./papers/hsmm-model-selection.html" class="summary-btn">Summary</a></li>
+<li><a href="https://doi.org/10.1214/19-aoas1289">New formulation of the logistic-Gaussian process to analyze trajectory tracking data</a> (2019), <em>The Annals of Applied Statistics</em>. <a href="./papers/logistic-gaussian-process.html" class="summary-btn">Summary</a></li>
+<li><a href="https://doi.org/10.1002/ecog.07979">The diel niche of brown bears: constraints on adaptive capacity in human-modified landscapes</a> (2025), <em>Ecography</em>.</li>
+<li><a href="https://doi.org/10.1038/s41598-022-20163-1">Circadian activity of small brown bear populations living in human-dominated landscapes</a> (2022), <em>Scientific Reports</em>.</li>
+</ul>
+</details>
 <h3 id="copulas">Copulas</h3>
 <p><a href="#c-shogo-kato" class="collab-link">Shogo Kato</a></p>
-<h3 id="multivariate-models">Multivariate models</h3>
+<details class="collab-papers">
+<summary>
+Joint papers
+</summary>
+<ul>
+<li><a href="https://arxiv.org/abs/2508.16432">An interpretable family of projected normal distributions and a related copula model for Bayesian analysis of hypertoroidal data</a> (2025), preprint. <a href="./papers/hypertoroidal-projected-normal.html" class="summary-btn">Summary</a></li>
+</ul>
+</details>
+<h3 id="graphical-models">Graphical models</h3>
 <p><a href="#c-marco-mingione" class="collab-link">Marco Mingione</a> · <a href="#c-pierfrancesco-alaimo-di-loro" class="collab-link">Pierfrancesco Alaimo Di Loro</a></p>
+<details class="collab-papers">
+<summary>
+Joint papers
+</summary>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.16793">A Cholesky construction for sparse precision matrices: the Sparse-Bartlett distribution</a> (2026), preprint. <a href="./papers/sparse-bartlett.html" class="summary-btn">Summary</a></li>
+</ul>
+</details>
 <h3 id="shape-data">Shape data</h3>
 <p><a href="#c-giovanna-jona-lasinio" class="collab-link">Giovanna Jona Lasinio</a> · <a href="#c-gian-mario-sangiovanni" class="collab-link">Gian Mario Sangiovanni</a> · <a href="#c-martina-amongero" class="collab-link">Martina Amongero</a> · <a href="#c-hiu-ching-anastasia-yip" class="collab-link">Hiu Ching (Anastasia) Yip</a> · <a href="#c-thomas-kneib" class="collab-link">Thomas Kneib</a></p>
+<details class="collab-papers">
+<summary>
+Joint papers
+</summary>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.14989">Bayesian shape analysis of closed outlines with a latent spline boundary and thin-plate spline warping</a> (2026), preprint. <a href="./papers/closed-outlines.html" class="summary-btn">Summary</a></li>
+<li><a href="https://doi.org/10.1093/jrsssc/qlaf057">Bayesian inference for latent spectral shapes</a> (2025), <em>Journal of the Royal Statistical Society Series C: Applied Statistics</em>. <a href="./papers/latent-spectral-shapes.html" class="summary-btn">Summary</a></li>
+<li><a href="https://doi.org/10.1016/j.spl.2023.109928">Bayesian size-and-shape regression modelling</a> (2024), <em>Statistics &amp; Probability Letters</em>. <a href="./papers/size-and-shape-regression.html" class="summary-btn">Summary</a></li>
+</ul>
+</details>
 <h3 id="spatial-and-environmental-data">Spatial and environmental data</h3>
 <p><a href="#c-giovanna-jona-lasinio" class="collab-link">Giovanna Jona Lasinio</a> · <a href="#c-alessio-pollice" class="collab-link">Alessio Pollice</a> · <a href="#c-daniele-ventura" class="collab-link">Daniele Ventura</a> · <a href="#c-edoardo-casoli" class="collab-link">Edoardo Casoli</a> · <a href="#c-gian-mario-sangiovanni" class="collab-link">Gian Mario Sangiovanni</a> · <a href="#c-daniele-poggio" class="collab-link">Daniele Poggio</a> · <a href="#c-alan-e-gelfand" class="collab-link">Alan E. Gelfand</a></p>
+<details class="collab-papers">
+<summary>
+Joint papers
+</summary>
+<ul>
+<li><a href="https://doi.org/10.1007/s10651-026-00732-7">Integrating deep learning and spatial statistics in marine ecosystem monitoring</a> (2026), <em>Environmental and Ecological Statistics</em>.</li>
+<li><a href="https://doi.org/10.1002/env.70096">Modeling benthic animals in space and time using Bayesian point process with cross validation: the case of holoturians</a> (2026), <em>Environmetrics</em>.</li>
+<li><a href="https://doi.org/10.1002/rse2.70051">Automated object detection based on YOLOv11 for monitoring benthic population dynamics: a new approach combining photogrammetry and open-source GIS tools applied to sea cucumbers</a> (2026), <em>Remote Sensing in Ecology and Conservation</em>.</li>
+<li><a href="https://doi.org/10.1016/j.jenvman.2025.124589">Detecting habitat preferences and monitoring population dynamics of sea cucumbers in coastal ecosystems through underwater photogrammetry</a> (2025), <em>Journal of Environmental Management</em>.</li>
+<li><a href="https://doi.org/10.1016/j.ecolind.2023.110209">Detecting trends in seagrass cover through aerial imagery interpretation: historical dynamics of a <em>Posidonia oceanica</em> meadow subjected to anthropogenic disturbance</a> (2023), <em>Ecological Indicators</em>.</li>
+<li><a href="https://doi.org/10.1002/env.2699">A Dirichlet process model for change-point detection with multivariate bioclimatic data</a> (2021), <em>Environmetrics</em>.</li>
+<li><a href="https://doi.org/10.1080/00949655.2020.1725008">CircSpaceTime: an R package for spatial and spatio-temporal modelling of circular data</a> (2020), <em>Journal of Statistical Computation and Simulation</em>.</li>
+<li><a href="https://doi.org/10.1214/18-aoas1212">A hierarchical multivariate spatio-temporal model for clustered climate data with annual cycles</a> (2019), <em>The Annals of Applied Statistics</em>.</li>
+<li><a href="https://doi.org/10.1007/s00477-017-1416-x">Distributions-oriented wind forecast verification by a hidden Markov model for multivariate circular-linear data</a> (2018), <em>Stochastic Environmental Research and Risk Assessment</em>.</li>
+<li><a href="https://doi.org/10.1007/s11749-018-0622-2">Comments on: Process modeling for slope and aspect with application to elevation data maps</a> (2018), <em>TEST</em>.</li>
+<li><a href="https://doi.org/10.4408/IJEGE.2018-01.O-01">Short term change of sea climate and influence on the littoral of Belvedere Marittimo (Cosenza, Italy)</a> (2018), <em>Italian Journal of Engineering Geology and Environment</em>.</li>
+<li><a href="https://doi.org/10.1016/j.ecolind.2016.12.005">Scuba diving damage on coralligenous builders: bryozoan species as an indicator of stress</a> (2017), <em>Ecological Indicators</em>.</li>
+<li><a href="https://doi.org/10.1007/s00477-015-1163-9">The wrapped skew Gaussian process for analyzing spatio-temporal data</a> (2016), <em>Stochastic Environmental Research and Risk Assessment</em>.</li>
+<li><a href="https://doi.org/10.1007/s11749-015-0458-y">Spatio-temporal circular models with non-separable covariance structure</a> (2016), <em>TEST</em>.</li>
+<li><a href="https://doi.org/10.1016/j.jmarsys.2013.10.007"><em>Parapenaeus longirostris</em> (Lucas, 1846) an early warning indicator species of global warming in the central Mediterranean Sea</a> (2014), <em>Journal of Marine Systems</em>.</li>
+<li><a href="https://doi.org/10.1007/s10260-012-0207-2">Discussing the “big <em>n</em> problem”</a> (2013), <em>Statistical Methods &amp; Applications</em>.</li>
+</ul>
+</details>
 <h3 id="biology">Biology</h3>
 <p><a href="#c-enrico-bibbona" class="collab-link">Enrico Bibbona</a> · <a href="#c-paolo-ciucci" class="collab-link">Paolo Ciucci</a> · <a href="#c-hiu-ching-anastasia-yip" class="collab-link">Hiu Ching (Anastasia) Yip</a> · <a href="#c-marco-gamba" class="collab-link">Marco Gamba</a></p>
+<details class="collab-papers">
+<summary>
+Joint papers
+</summary>
+<ul>
+<li><a href="https://doi.org/10.1093/jrsssc/qlaf057">Bayesian inference for latent spectral shapes</a> (2025), <em>Journal of the Royal Statistical Society Series C: Applied Statistics</em>. <a href="./papers/latent-spectral-shapes.html" class="summary-btn">Summary</a></li>
+<li><a href="https://doi.org/10.1214/24-aoas1945">Multiple latent clustering model for the inference of RNA life-cycle kinetic rates from sequencing data</a> (2024), <em>The Annals of Applied Statistics</em>. <a href="./papers/rna-kinetic-rates.html" class="summary-btn">Summary</a></li>
+<li><a href="https://doi.org/10.1002/ecog.07979">The diel niche of brown bears: constraints on adaptive capacity in human-modified landscapes</a> (2025), <em>Ecography</em>.</li>
+<li><a href="https://arxiv.org/abs/2505.03083">BayVel: a Bayesian framework for RNA velocity estimation in single-cell transcriptomics</a> (2025), preprint.</li>
+<li><a href="https://doi.org/10.1038/s41598-022-20163-1">Circadian activity of small brown bear populations living in human-dominated landscapes</a> (2022), <em>Scientific Reports</em>.</li>
+<li><a href="https://doi.org/10.3390/ani11051453">Cost of coexisting with a relict large carnivore population: impact of Apennine brown bears, 2005–2015</a> (2021), <em>Animals</em>.</li>
+<li><a href="https://doi.org/10.1016/j.ijppaw.2019.09.002">Correlates of parasites and pseudoparasites in wolves (<em>Canis lupus</em>) across continents: a comparison among Yellowstone (USA), Abruzzo (IT) and Mercantour (FR) national parks</a> (2019), <em>International Journal for Parasitology: Parasites and Wildlife</em>.</li>
+<li><a href="https://doi.org/10.2192/URSU-D-16-00022.1">Counts of unique females with cubs in the Apennine brown bear population, 2006–2014</a> (2017), <em>Ursus</em>.</li>
+</ul>
+</details>
 <h3 id="medicine">Medicine</h3>
 <p><a href="#c-mauro-gasparini" class="collab-link">Mauro Gasparini</a> · <a href="#c-martina-amongero" class="collab-link">Martina Amongero</a></p>
+<details class="collab-papers">
+<summary>
+Joint papers
+</summary>
+<ul>
+<li><a href="https://doi.org/10.1002/bimj.70058">Estimating the optimal time to perform a positron emission tomography with prostate-specific membrane antigen in prostatectomized patients, based on data from clinical practice</a> (2025), <em>Biometrical Journal</em>.</li>
+<li><a href="https://doi.org/10.1101/2023.04.27.23289192">Estimating the contagiousness ratio between two viral strains</a> (2023), preprint.</li>
+<li><a href="https://doi.org/10.1002/sim.8060">Predictive probability of success using surrogate endpoints</a> (2019), <em>Statistics in Medicine</em>.</li>
+</ul>
+</details>
 </div>
 
 <div class="last-updated">
-<p>Last updated: 11 December 2026</p>
+<p>Last updated: 22 December 2026</p>
 </div>
 
 <script id="quarto-html-after-body" type="application/javascript">
